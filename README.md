@@ -1,6 +1,9 @@
 # tgads
 
-CLI-калькулятор для рекламной кампании в Telegram: CPM, CPL, медиаплан и точка безубыточности.
+[![ci](https://github.com/Anne117/tgads-calc/actions/workflows/ci.yml/badge.svg)](https://github.com/Anne117/tgads-calc/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+CLI calculator for Telegram ad campaigns: CPM, CPL, media plan and break-even.
 
 ```bash
 python3 tgads.py cpm --price 3675 --impressions 5250
@@ -9,46 +12,51 @@ python3 tgads.py plan examples/channels.csv --cpl 250 --sell-cpl 400 --fee 15000
 python3 tgads.py breakeven --costs 20000
 ```
 
-## Команды
+## Commands
 
-| Команда | Что считает |
+| Command | What it computes |
 |---|---|
-| `cpm` | цена 1000 показов и цена просмотра |
-| `cpl` | цена подписчика/заявки |
-| `plan` | медиаплан по CSV: CPM, прогноз подписчиков, выручка, маржа |
-| `breakeven` | сколько клиентов покрывают постоянные расходы |
+| `cpm` | cost per 1000 impressions and cost per view |
+| `cpl` | cost per subscriber or lead |
+| `plan` | channel CSV → CPM, expected subscribers, revenue, margin |
+| `breakeven` | how many clients cover fixed costs |
 
-CSV каналов: `channel,subscribers,reach,price`.
+Channel CSV: `channel,subscribers,reach,price`.
 
-## Пример
+## Example
 
 ```
-Канал                     Охват       Цена       CPM  Подписчики
-@ai_news                   5250    3 675 ₽     700 ₽          15
+Channel                   Reach      Price       CPM   Subscribers
+@ai_news                   5250    3 675 ₽     700 ₽            15
 ...
-Итого закупка: 11 305 ₽  ·  прогноз подписчиков: 45
-Маржа: 21 783 ₽ (65.8%)
+Total spend: 11 305 ₽  ·  expected subscribers: 45
+Margin: 21 783 ₽ (65.8%)
 ```
 
-## Формулы
+## Formulas
 
-- CPM = цена / показы × 1000
-- подписчики = цена / CPL × доля дошедших
-- маржа = подписчики × цена клиента + фикс − закупка
-- безубыточность = расходы / (фикс + маржа с клиента)
+- CPM = price / impressions × 1000
+- subscribers = price / CPL × conversion
+- margin = subscribers × client price + fee − spend
+- break-even = costs / (fee + margin per client)
 
-## Тесты
+## Tests
 
 ```bash
 python -m pytest tests -q
 ```
 
-## Ограничения
+## Limitations
 
-- Прогноз линейный: не учитывает выгорание аудитории и пересечения каналов.
-- Один канал — один пост; пакетные скидки не моделируются.
-- Не заменяет фактические замеры CPL после теста.
+- Linear forecast: no audience fatigue, no channel overlap.
+- One channel = one post; package discounts are not modelled.
+- Does not replace actual CPL measurements after a test.
 
-## Лицензия
+## Кратко по-русски
+
+Калькулятор рекламы в Telegram: CPM, цена подписчика, медиаплан по списку каналов и точка
+безубыточности. Считает прогноз подписчиков, выручку и маржу до запуска кампании.
+
+## License
 
 MIT © 2026 Anne (Anne117)
